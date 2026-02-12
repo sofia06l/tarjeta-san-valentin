@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para el amor mas bonito del mundo❤️</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color:white;
+      text-align:center;
+      overflow:hidden;
+    }
+    .card{
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      padding: 28px;
+      border-radius: 18px;
+      width: min(520px, 90vw);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h1{ margin: 0 0 10px; font-size: 34px; }
+    p{ font-size: 18px; margin: 10px 0 18px; }
+    button{
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+      background: white;
+      color: #ff3b6b;
+      font-weight: 700;
+    }
+    .hidden{ display:none; }
+    .type{
+      font-size: 20px;
+      line-height: 1.4;
+      min-height: 56px;
+      margin-top: 14px;
+    }
+    .small{ font-size: 14px; opacity: 0.9; margin-top: 10px; }
+
+    /* corazones */
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      animation: floatUp 2.2s ease-out forwards;
+      opacity: 0.9;
+      user-select:none;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      from { transform: translateY(0) scale(1); opacity: 0.95; }
+      to { transform: translateY(-160px) scale(1.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hola mi amor ❣️</h1>
+    <p>Tengo una pregunta muy importante que hacerte…</p>
+
+    <div id="step1">
+      <button onclick="start()">Haz clic aquí ✨</button>
+      <div class="small">Tip: cada clic tiene sorpresa</div>
+    </div>
+
+    <div id="step2" class="hidden">
+      <p>Pero primero quiero que sepas que te amo mucho mucho </p>
+      <div id="typewriter" class="type"></div>
+      <button onclick="showQuestion()">Siguiente 💌</button>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h2>¿Quieres ser mi San Valentín? 💘</h2>
+      <button onclick="yes()">Sí 💖</button>
+      <button onclick="no()">No 🙈</button>
+      <div id="result" class="type"></div>
+    </div>
+  </div>
+
+  <script>
+    const msg = "Quería decírtelo de una forma diferente porque mereces esto y mas 🥺";
+    let i = 0;
+
+    function start(){
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+      typeEffect();
+    }
+
+    function typeEffect(){
+      if(i < msg.length){
+        document.getElementById("typewriter").textContent += msg.charAt(i);
+        i++;
+        setTimeout(typeEffect, 35);
+      }
+    }
+
+    function showQuestion(){
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+      burstHearts(18);
+    }
+
+    function yes(){
+      document.getElementById("result").textContent = "Sabía que dirías que sí 😍💖 ¡Tenemos una cita a las seis de la tarde este 14, las indicaciones te las daré después jiji!";
+      burstHearts(40);
+    }
+
+    function no(){
+      // botón travieso: se mueve para que sea imposible decir no 😄
+      const btn = event.target;
+      btn.style.position = "relative";
+      btn.style.left = (Math.random()*180 - 90) + "px";
+      btn.style.top  = (Math.random()*120 - 60) + "px";
+      burstHearts(10);
+      document.getElementById("result").textContent = "Jajaja, ese botón está nervioso 🙈";
+    }
+
+    function burstHearts(n){
+      for(let k=0; k<n; k++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = "💗";
+        h.style.left = (Math.random()*100) + "vw";
+        h.style.top  = (60 + Math.random()*30) + "vh";
+        h.style.fontSize = (14 + Math.random()*22) + "px";
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 2200);
+      }
+    }
+  </script>
+</body>
+</html>
